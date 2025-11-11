@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registrar Empleados</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">Asistencia</a>
+    <a href="empleados.html">Empleados</a>
+    <a href="registros.html">Últimos Registros</a>
+  </nav>
+
+  <h1>Registrar Nuevo Empleado</h1>
+
+  <form id="empleadoForm">
+    <label>Nombre:</label>
+    <input type="text" id="nombre" required>
+
+    <label>Identificación:</label>
+    <input type="text" id="identificacion" required>
+
+    <label>Cargo ID:</label>
+    <input type="number" id="cargo_id" placeholder="Opcional">
+
+    <label>Fecha de Ingreso:</label>
+    <input type="date" id="fecha_ingreso">
+
+    <label>Comentario:</label>
+    <input type="text" id="comentario" placeholder="Opcional">
+
+    <button type="submit">Guardar</button>
+  </form>
+
+  <script>
+    document.getElementById("empleadoForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const data = {
+        nombre: document.getElementById("nombre").value,
+        identificacion: document.getElementById("identificacion").value,
+        cargo_id: document.getElementById("cargo_id").value || null,
+        fecha_ingreso: document.getElementById("fecha_ingreso").value || null,
+        comentario: document.getElementById("comentario").value || null
+      };
+
+      const res = await fetch("/api/empleados", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+
+      const result = await res.json();
+      alert(result.message);
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

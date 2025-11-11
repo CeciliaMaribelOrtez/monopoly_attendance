@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Últimos Registros</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">Asistencia</a>
+    <a href="empleados.html">Empleados</a>
+    <a href="registros.html">Últimos Registros</a>
+  </nav>
+
+  <h1>Últimos Registros de Asistencia</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Empleado</th>
+        <th>Tipo</th>
+        <th>Fecha y Hora</th>
+        <th>Nota</th>
+      </tr>
+    </thead>
+    <tbody id="tablaRegistros"></tbody>
+  </table>
+
+  <script>
+    async function cargarRegistros() {
+      const res = await fetch('/api/asistencia');
+      const data = await res.json();
+      const tbody = document.getElementById('tablaRegistros');
+      tbody.innerHTML = data.map(a => `
+        <tr>
+          <td>${a.id}</td>
+          <td>${a.nombre}</td>
+          <td>${a.tipo}</td>
+          <td>${new Date(a.marca_ts).toLocaleString()}</td>
+          <td>${a.nota || ''}</td>
+        </tr>`).join('');
+    }
+
+    cargarRegistros();
+  </script>
+</body>
+</html>
